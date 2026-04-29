@@ -207,19 +207,30 @@ MATERIAL_APPEARANCE = {
 }
 
 
-def pick(options: list[str], class_num: int, variant_id: int, salt: int) -> str:
-    return options[(class_num * 131 + variant_id * 17 + salt) % len(options)]
+def mixed_radix_pick(options: list[str], variant_id: int, divisor: int, class_offset: int) -> str:
+    """Pick one attribute using independent mixed-radix digits.
+
+    This avoids short repeat cycles, so each class can have 1000 coherent but
+    distinct variants while preserving deterministic regeneration.
+    """
+    return options[((variant_id // divisor) + class_offset) % len(options)]
 
 
 def build_variant_description(cls: dict, variant_id: int) -> str:
     class_num = int(cls["id"])
     material_options = MATERIAL_APPEARANCE.get(cls["material"], MATERIAL_APPEARANCE["composite"])
+    material_base = len(SIZE_VARIANTS)
+    condition_base = material_base * len(material_options)
+    geometry_base = condition_base * len(CONDITION_VARIANTS)
+    manipulation_base = geometry_base * len(GEOMETRY_VARIANTS)
+
     parts = [
-        pick(SIZE_VARIANTS, class_num, variant_id, 3),
-        pick(material_options, class_num, variant_id, 5),
-        pick(CONDITION_VARIANTS, class_num, variant_id, 7),
-        pick(GEOMETRY_VARIANTS, class_num, variant_id, 11),
-        pick(MANIPULATION_VARIANTS, class_num, variant_id, 13),
+        mixed_radix_pick(SIZE_VARIANTS, variant_id, 1, class_num),
+        mixed_radix_pick(material_options, variant_id, material_base, class_num // 3),
+        mixed_radix_pick(CONDITION_VARIANTS, variant_id, condition_base, class_num // 5),
+        mixed_radix_pick(GEOMETRY_VARIANTS, variant_id, geometry_base, class_num // 7),
+        mixed_radix_pick(MANIPULATION_VARIANTS, variant_id, manipulation_base, class_num // 11),
+        f"variant identity code {class_num:04d}-{variant_id:06d}",
     ]
     return ", ".join(parts)
 
