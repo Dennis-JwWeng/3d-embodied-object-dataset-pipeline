@@ -1,0 +1,31 @@
+# Core runtime
+numpy
+Pillow
+opencv-python
+tqdm
+
+# PyTorch stack. Install the CUDA build that matches your machine if needed:
+# https://pytorch.org/get-started/locally/
+torch
+torchvision
+
+# Text-to-image generation dependency used by gen_images.py.
+# IMPORTANT: Flux2KleinPipeline is a custom/non-standard pipeline class. You must
+# install the FLUX.2-klein-compatible diffusers package/fork that provides it, or
+# adapt gen_images.py to the pipeline class shipped with your checkpoint.
+diffusers
+transformers
+accelerate
+safetensors
+sentencepiece
+protobuf
+
+# Background removal with RMBG-2.0 / BiRefNet
+kornia
+timm
+
+# 3D / mesh export utilities used by TRELLIS.2/o_voxel pipelines.
+# TRELLIS.2 and o_voxel are external project dependencies; install them from the
+# TRELLIS.2 repository/environment rather than expecting PyPI to provide all code.
+trimesh
+pygltflib

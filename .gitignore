@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Large generated data
+metadata_instances/*.jsonl
+seed_images/
+rgba_images/
+glb_outputs/
+glb_renders/
+qa/
+qa_report.json
+flagged.txt
+
+# Model checkpoints / external repos
+ckpts/
+TRELLIS.2/
+*.ckpt
+*.safetensors
+*.bin
+*.pt
+*.pth
+
+# OS/editor
+.DS_Store
+.vscode/
+.cursor/
